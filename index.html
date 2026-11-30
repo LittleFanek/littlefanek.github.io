@@ -1,11 +1,378 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-    <head>
-        <meta charset="UTF-8">
-        <title>Team HF</title>
-        <link rel="icon" href="HF.ico" type="image/x-icon">
-    </head>
-    <body>
-        
-    </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f3ed">
+    <meta name="description" content="Team HF 是 2b2t.xin 上一个以和平、包容与制度治理为原则的 Minecraft Java 版组织。">
+    <title>Team HF — 和平共建，有序同行</title>
+    <link rel="icon" href="HF.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --paper: #f2f3ed;
+            --ink: #17231f;
+            --muted: #64716b;
+            --line: #d9ded6;
+            --green: #1d5b45;
+            --lime: #d8f36a;
+            --orange: #ed744d;
+            --blue: #a9d8e6;
+            --mono: "DM Mono", monospace;
+            --sans: "Manrope", "Noto Sans SC", sans-serif;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background-color: var(--paper);
+            background-image: radial-gradient(#cbd2c8 0.7px, transparent 0.7px);
+            background-size: 19px 19px;
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; text-decoration: none; }
+        button { color: inherit; font: inherit; }
+        .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+        .topbar {
+            position: sticky; z-index: 20; top: 0;
+            border-bottom: 1px solid rgba(23, 35, 31, .12);
+            background: rgba(242, 243, 237, .92); backdrop-filter: blur(14px);
+        }
+        .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 900; letter-spacing: 0; }
+        .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; background: var(--green); color: var(--lime); font-family: var(--mono); font-size: 14px; }
+        .brand small { display: block; margin-top: 1px; color: var(--muted); font: 10px var(--mono); letter-spacing: 0; }
+        .nav-links { display: flex; align-items: center; gap: 28px; color: #48554e; font-size: 13px; font-weight: 700; }
+        .nav-links a:hover { color: var(--green); }
+        .nav-join { display: inline-flex; align-items: center; gap: 9px; padding: 11px 15px; background: var(--ink); color: white; font-size: 12px; font-weight: 800; transition: background .2s, transform .2s; }
+        .nav-join:hover { background: var(--green); transform: translateY(-2px); }
+        .mono { font-family: var(--mono); }
+        .hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 52px; padding: 82px 0 70px; }
+        .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--green); font: 11px var(--mono); letter-spacing: 0; }
+        .eyebrow::before { width: 24px; height: 2px; content: ""; background: var(--orange); }
+        h1 { margin: 22px 0 17px; font-size: 64px; line-height: 1.13; font-weight: 900; }
+        h1 span { color: var(--green); }
+        .hero-copy { max-width: 470px; color: #53615a; font-size: 15px; line-height: 1.95; }
+        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+        .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 10px; padding: 0 17px; border: 1px solid var(--ink); font-size: 12px; font-weight: 800; transition: transform .2s, background .2s; }
+        .button:hover { transform: translateY(-2px); }
+        .button-dark { background: var(--ink); color: white; }
+        .button-dark:hover { background: var(--green); }
+        .button-plain { background: transparent; }
+        .button-plain:hover { background: white; }
+        .button-arrow { font-size: 16px; }
+        .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 28px; color: var(--muted); font-size: 11px; }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #68a778; box-shadow: 0 0 0 4px rgba(104, 167, 120, .15); }
+        .hero-art { position: relative; min-height: 375px; display: grid; place-items: center; overflow: hidden; background: var(--green); color: white; }
+        .hero-art::before { position: absolute; inset: 18px; border: 1px solid rgba(255,255,255,.2); content: ""; }
+        .hero-art::after { position: absolute; width: 270px; height: 270px; border: 1px solid rgba(216,243,106,.55); border-radius: 50%; content: ""; box-shadow: 0 0 0 30px rgba(216,243,106,.06), 0 0 0 62px rgba(216,243,106,.035); }
+        .art-cross { position: absolute; z-index: 1; width: 1px; height: 80%; background: rgba(255,255,255,.14); }
+        .art-cross::after { position: absolute; top: 50%; left: -180px; width: 360px; height: 1px; content: ""; background: rgba(255,255,255,.14); }
+        .art-center { z-index: 2; display: grid; place-items: center; width: 158px; height: 158px; border: 1px solid var(--lime); background: var(--green); color: var(--lime); font: 700 42px var(--mono); box-shadow: 0 0 0 11px rgba(29,91,69,.9); }
+        .art-caption { position: absolute; z-index: 3; right: 35px; bottom: 32px; left: 35px; display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+        .art-caption strong { display: block; font-size: 16px; }
+        .art-caption span { color: rgba(255,255,255,.68); font: 10px var(--mono); }
+        .art-index { color: var(--lime) !important; }
+        .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.46); }
+        .ticker-inner { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .ticker-label { color: var(--muted); font: 10px var(--mono); }
+        .ticker-values { display: flex; flex-wrap: wrap; align-items: center; gap: 25px; font-size: 12px; font-weight: 700; }
+        .ticker-values span { display: inline-flex; align-items: center; gap: 8px; }
+        .ticker-values span::before { width: 6px; height: 6px; content: ""; background: var(--orange); }
+        section.content-section { padding: 86px 0; }
+        .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 30px; }
+        .section-kicker { color: var(--green); font: 10px var(--mono); }
+        h2 { margin: 9px 0 0; font-size: 32px; line-height: 1.25; font-weight: 900; }
+        .section-intro { max-width: 430px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+        .principles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+        .principle { min-height: 208px; padding: 25px 24px 24px 0; }
+        .principle + .principle { padding-left: 24px; border-left: 1px solid var(--line); }
+        .principle-number { color: var(--orange); font: 11px var(--mono); }
+        .principle h3 { margin: 23px 0 8px; font-size: 20px; }
+        .principle p { max-width: 285px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+        .governance { background: var(--ink); color: white; }
+        .governance .section-kicker { color: var(--lime); }
+        .governance .section-intro { color: #aeb9b1; }
+        .governance .section-head { margin-bottom: 38px; }
+        .org-chart { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .org-node { position: relative; padding: 22px 23px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.035); }
+        .org-node.leader { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; background: var(--lime); color: var(--ink); border-color: var(--lime); }
+        .org-node.council { grid-column: 1 / -1; border-color: rgba(216,243,106,.55); }
+        .node-label { color: #9dac9f; font: 10px var(--mono); }
+        .leader .node-label { color: #466037; }
+        .node-title { margin: 10px 0 3px; font-size: 18px; font-weight: 800; }
+        .leader .node-title { font-size: 24px; }
+        .node-detail { color: #b7c1ba; font-size: 12px; }
+        .leader .node-detail { color: #40533b; }
+        .node-tag { padding: 7px 10px; border: 1px solid rgba(23,35,31,.32); font: 9px var(--mono); }
+        .council-heading { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
+        .council-heading .node-title { font-size: 21px; }
+        .council-heading .node-detail { max-width: 520px; line-height: 1.8; }
+        .department-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+        .department-tab { padding: 9px 12px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #d4ddd5; cursor: pointer; font-size: 11px; transition: .18s; }
+        .department-tab:hover, .department-tab[aria-selected="true"] { border-color: var(--lime); background: var(--lime); color: var(--ink); }
+        .department-detail { min-height: 43px; margin: 14px 0 0; color: #c3cdc5; font-size: 12px; line-height: 1.8; }
+        .council-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        .council-row .org-node { min-height: 135px; }
+        .small-note { margin: 25px 0 0; color: #aeb9b1; font-size: 11px; line-height: 1.8; }
+        .rules-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 65px; }
+        .rules-lead { position: sticky; top: 105px; align-self: start; }
+        .rules-lead p { max-width: 340px; margin-top: 16px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+        .rules { border-top: 1px solid var(--line); }
+        .rule { display: grid; grid-template-columns: 40px 1fr; gap: 13px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+        .rule-num { padding-top: 3px; color: var(--orange); font: 11px var(--mono); }
+        .rule h3 { margin: 0 0 6px; font-size: 14px; }
+        .rule p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+        .join-band { padding: 31px 0; background: var(--blue); }
+        .join-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+        .join-title { margin: 0 0 5px; font-size: 19px; font-weight: 900; }
+        .join-copy { margin: 0; color: #3d5a62; font-size: 12px; }
+        .server-copy { flex-shrink: 0; display: flex; align-items: center; gap: 10px; min-height: 45px; padding: 0 10px 0 15px; border: 1px solid rgba(23,35,31,.48); background: rgba(255,255,255,.35); cursor: pointer; }
+        .server-copy code { font: 12px var(--mono); }
+        .copy-icon { display: grid; place-items: center; width: 26px; height: 26px; background: var(--ink); color: white; font-size: 13px; }
+        .footer { padding: 25px 0; background: var(--ink); color: white; }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+        .footer-note { color: #aeb9b1; font-size: 10px; }
+        .footer-mark { color: var(--lime); font: 10px var(--mono); }
+        .skin-widget { position: fixed; z-index: 15; right: 19px; bottom: 0; width: 162px; height: 252px; pointer-events: none; }
+        .skin-widget canvas { display: block; width: 162px; height: 220px; pointer-events: auto; cursor: grab; }
+        .skin-widget canvas:active { cursor: grabbing; }
+        .skin-caption { position: absolute; right: 0; bottom: 12px; padding: 6px 9px; background: var(--ink); color: white; font: 9px var(--mono); pointer-events: none; }
+        .skin-caption span { color: var(--lime); }
+        .skin-credit { position: absolute; right: 0; bottom: 0; color: #65726b; font: 8px var(--mono); }
+        .skin-fallback { display: none; position: absolute; right: 0; bottom: 45px; width: 110px; height: 150px; place-items: center; background: var(--green); color: var(--lime); font: 12px var(--mono); }
+        .toast { position: fixed; z-index: 30; right: 20px; bottom: 20px; padding: 11px 15px; background: var(--ink); color: white; font-size: 12px; opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none; }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .reveal { animation: rise .65s both; }
+        .hero-art.reveal { animation-delay: .12s; }
+        @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 760px) {
+            .shell { width: min(100% - 36px, 560px); }
+            .nav { min-height: 64px; }
+            .nav-links { display: none; }
+            .nav-join { padding: 10px 12px; font-size: 11px; }
+            .hero { grid-template-columns: 1fr; gap: 34px; padding: 57px 0 48px; }
+            h1 { font-size: 46px; }
+            .hero-art { min-height: 300px; }
+            .hero-art::after { width: 210px; height: 210px; }
+            .art-center { width: 125px; height: 125px; font-size: 34px; }
+            .ticker-inner { align-items: start; flex-direction: column; justify-content: center; gap: 10px; padding: 15px 0; }
+            .ticker-values { gap: 10px 16px; font-size: 11px; }
+            section.content-section { padding: 61px 0; }
+            .section-head { align-items: start; flex-direction: column; }
+            h2 { font-size: 28px; }
+            .principles { grid-template-columns: 1fr; }
+            .principle { min-height: auto; padding: 20px 0 22px; }
+            .principle + .principle { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+            .principle h3 { margin-top: 12px; }
+            .org-chart { grid-template-columns: 1fr; }
+            .org-node.leader, .org-node.council { grid-column: auto; }
+            .council-row { grid-template-columns: 1fr; }
+            .council-heading { flex-direction: column; }
+            .rules-layout { grid-template-columns: 1fr; gap: 25px; }
+            .rules-lead { position: static; }
+            .join-inner { align-items: start; flex-direction: column; }
+            .footer-inner { align-items: start; flex-direction: column; gap: 9px; }
+            .skin-widget { right: 3px; width: 105px; height: 170px; opacity: .9; }
+            .skin-widget canvas { width: 105px; height: 145px; }
+            .skin-caption { bottom: 11px; padding: 5px 6px; font-size: 8px; }
+            .skin-credit { font-size: 7px; }
+            .toast { right: 12px; bottom: 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav shell" aria-label="主导航">
+            <a class="brand" href="#home" aria-label="Team HF 首页">
+                <span class="brand-mark">HF</span>
+                <span>TEAM HF<small>2B2T.XIN / COMMUNITY</small></span>
+            </a>
+            <div class="nav-links">
+                <a href="#values">组织理念</a>
+                <a href="#governance">组织架构</a>
+                <a href="#rules">管理制度</a>
+            </div>
+            <a class="nav-join" href="#join">加入我们 <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main id="home">
+        <div class="shell hero">
+            <div class="reveal">
+                <div class="eyebrow">A BETTER WAY TO SURVIVE</div>
+                <h1>和平共建，<br><span>有序同行。</span></h1>
+                <p class="hero-copy">在 2b2t.xin 的广阔世界里，Team HF 选择以和平为底色、以包容为边界、以制度为共识。让每一位成员都能安心探索，也共同承担组织的责任。</p>
+                <div class="hero-actions">
+                    <a class="button button-dark" href="#governance">认识我们的组织 <span class="button-arrow" aria-hidden="true">↘</span></a>
+                    <a class="button button-plain" href="#values">我们的原则</a>
+                </div>
+                <div class="hero-note"><span class="status-dot"></span> Minecraft Java Edition <span aria-hidden="true">·</span> 2b2t.xin</div>
+            </div>
+            <div class="hero-art reveal" aria-label="Team HF 标志视觉">
+                <span class="art-cross" aria-hidden="true"></span>
+                <div class="art-center">HF</div>
+                <div class="art-caption">
+                    <div><strong>共同建设 · 共同守护</strong><span>PEACE / INCLUSION / ORDER</span></div>
+                    <span class="art-index">EST. 2B2T.XIN</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ticker">
+            <div class="shell ticker-inner">
+                <span class="ticker-label">TEAM PRINCIPLES</span>
+                <div class="ticker-values"><span>和平共处</span><span>包容差异</span><span>制度治理</span><span>共同担当</span></div>
+            </div>
+        </div>
+
+        <section class="content-section" id="values">
+            <div class="shell">
+                <div class="section-head">
+                    <div><div class="section-kicker">01 / WHAT WE BELIEVE</div><h2>先有共识，再有共同体。</h2></div>
+                    <p class="section-intro">我们相信，一个稳固的组织不靠恐惧维系，而靠清晰的约定、彼此尊重，以及每个人都能参与的治理。</p>
+                </div>
+                <div class="principles">
+                    <article class="principle"><span class="principle-number">01 — PEACE</span><h3>和平，不是软弱</h3><p>以建设、协商和克制解决分歧。未经授权，不以组织名义挑起冲突，也不把成员推入不必要的风险。</p></article>
+                    <article class="principle"><span class="principle-number">02 — INCLUSION</span><h3>包容，但有边界</h3><p>尊重不同经历与表达，不因背景差异排斥成员。包容建立在互相尊重和遵守共同规则之上。</p></article>
+                    <article class="principle"><span class="principle-number">03 — GOVERNANCE</span><h3>有章可循，有责可问</h3><p>权责分明、议事留痕、执行可追溯。管理职位意味着服务与担当，制度对所有成员一体适用。</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section governance" id="governance">
+            <div class="shell">
+                <div class="section-head">
+                    <div><div class="section-kicker">02 / HOW WE ARE ORGANIZED</div><h2>分层负责，协同治理。</h2></div>
+                    <p class="section-intro">现行架构以首领负责制为统领，议事会提供讨论与监督，理事会负责统筹执行，各部门按职责协作。</p>
+                </div>
+                <div class="org-chart">
+                    <article class="org-node leader">
+                        <div><div class="node-label">ORGANIZATION LEADER / 首领</div><div class="node-title">Fanek_</div><div class="node-detail">组织方向 · 任命协调 · 对外代表</div></div>
+                        <span class="node-tag">现任首领</span>
+                    </article>
+                    <article class="org-node">
+                        <div class="node-label">DEPUTY LEADERS / 副首领</div><div class="node-title">柠檬片</div><div class="node-detail">协助首领履职 · 分管协调工作</div>
+                    </article>
+                    <article class="org-node">
+                        <div class="node-label">DEPUTY LEADERS / 副首领</div><div class="node-title">Ulinp</div><div class="node-detail">协助首领履职 · 分管协调工作</div>
+                    </article>
+                    <article class="org-node council">
+                        <div class="council-heading">
+                            <div><div class="node-label">COUNCIL / 理事会</div><div class="node-title">统筹组织日常运行</div></div>
+                            <div class="node-detail">承接已形成的决议，协调部门计划与资源；定期向成员说明执行进展。</div>
+                        </div>
+                        <div class="department-tabs" role="tablist" aria-label="理事会部门">
+                            <button class="department-tab" role="tab" aria-selected="true" data-department="行动部">行动部</button>
+                            <button class="department-tab" role="tab" aria-selected="false" data-department="后勤部">后勤部</button>
+                            <button class="department-tab" role="tab" aria-selected="false" data-department="科技部">科技部</button>
+                            <button class="department-tab" role="tab" aria-selected="false" data-department="宣传部">宣传部</button>
+                        </div>
+                        <p class="department-detail" id="department-detail" role="tabpanel" aria-live="polite">负责组织行动的规划与协调，行动方案须符合和平原则并完成必要沟通。</p>
+                    </article>
+                </div>
+                <div class="council-row">
+                    <article class="org-node"><div class="node-label">DELIBERATION / 议事会</div><div class="node-title">讨论重大事项</div><div class="node-detail">汇集成员意见，讨论制度修订、重大计划与组织争议，形成公开、可复核的建议或决议。</div></article>
+                    <article class="org-node"><div class="node-label">MEMBER LEVELS / 管理等级</div><div class="node-title">分级授权，逐级负责</div><div class="node-detail">成员按职责与贡献承担相应权限；管理权限须有明确授权，重要事项按程序上报与记录。</div></article>
+                </div>
+                <p class="small-note">议事会重在讨论与共识形成，理事会重在执行与协调。具体席位、表决门槛及成员等级细则，以组织内部现行章程和正式公告为准。</p>
+            </div>
+        </section>
+
+        <section class="content-section" id="rules">
+            <div class="shell rules-layout">
+                <div class="rules-lead"><div class="section-kicker">03 / SHARED COMMITMENTS</div><h2>明确的规则，<br>让信任落地。</h2><p>严格管理不是任意约束，而是让权力有边界、让成员有保障。每项管理行为都应能说明依据与责任。</p></div>
+                <div class="rules">
+                    <article class="rule"><span class="rule-num">01</span><div><h3>遵守组织共同约定</h3><p>成员应遵守服务器规则及组织章程；管理人员不得以职务便利谋取不当利益。</p></div></article>
+                    <article class="rule"><span class="rule-num">02</span><div><h3>重大事项依程序决定</h3><p>涉及组织方向、对外关系、资源分配或成员权益的事项，应提交讨论并记录结论。</p></div></article>
+                    <article class="rule"><span class="rule-num">03</span><div><h3>权限与责任相匹配</h3><p>成员按授权范围履职，不越权发布命令或承诺；职责交接应说明进度与未结事项。</p></div></article>
+                    <article class="rule"><span class="rule-num">04</span><div><h3>处理争议先沟通、再复核</h3><p>鼓励当事人陈述与协商。涉及处分或权限调整时，应告知理由，并提供申诉和复核渠道。</p></div></article>
+                    <article class="rule"><span class="rule-num">05</span><div><h3>记录与信息透明</h3><p>重要决议、任命和制度变更应留存记录，并在适当范围内向成员公开。</p></div></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="join-band" id="join">
+            <div class="shell join-inner">
+                <div><p class="join-title">愿意一起建设更好的据点？</p><p class="join-copy">认识彼此，从一次友善的问候开始。</p></div>
+                <button class="server-copy" id="copy-server" type="button" aria-label="复制服务器地址 2b2t.xin"><code>2b2t.xin</code><span class="copy-icon" aria-hidden="true">⧉</span></button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer"><div class="shell footer-inner"><span class="footer-note">Team HF · Minecraft Java Edition · 2b2t.xin</span><span class="footer-mark">PEACE / INCLUSION / ORDER</span></div></footer>
+
+    <aside class="skin-widget" aria-label="Fanek_ 的 Minecraft 正版皮肤">
+        <canvas id="skin-canvas" width="162" height="220" aria-label="可拖动旋转 Fanek_ 的 Minecraft 角色模型"></canvas>
+        <div class="skin-fallback" id="skin-fallback">FANEK_</div>
+        <div class="skin-caption">LEADER <span>· FANEK_</span></div>
+        <div class="skin-credit">正版皮肤 / MOJANG PROFILE</div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite">服务器地址已复制</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/skinview3d@3.0.0/bundles/skinview3d.bundle.js"></script>
+    <script>
+        const departmentDescriptions = {
+            "行动部": "负责组织行动的规划与协调，行动方案须符合和平原则并完成必要沟通。",
+            "后勤部": "负责物资、据点与成员协助等后勤事务，提升组织活动的稳定性与可持续性。",
+            "科技部": "负责技术研究、工具维护与风险评估，推动安全、合规的技术实践。",
+            "宣传部": "负责组织公告、文化记录与对外沟通，确保发布内容准确、尊重且经授权。"
+        };
+        document.querySelectorAll(".department-tab").forEach((tab) => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll(".department-tab").forEach((item) => item.setAttribute("aria-selected", "false"));
+                tab.setAttribute("aria-selected", "true");
+                document.getElementById("department-detail").textContent = departmentDescriptions[tab.dataset.department];
+            });
+        });
+
+        const toast = document.getElementById("toast");
+        let toastTimer;
+        document.getElementById("copy-server").addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText("2b2t.xin");
+                toast.textContent = "服务器地址已复制";
+            } catch {
+                toast.textContent = "服务器地址：2b2t.xin";
+            }
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+        });
+
+        const canvas = document.getElementById("skin-canvas");
+        const officialSkin = "https://textures.minecraft.net/texture/dba65bf6cc33af58fcdb9f687036ffb4db2edbc42732db895c7caa6ff83286a2";
+        if (window.skinview3d && canvas) {
+            const viewer = new skinview3d.SkinViewer({ canvas, width: 162, height: 220 });
+            viewer.background = null;
+            viewer.fov = 36;
+            viewer.zoom = 0.82;
+            viewer.controls.enableRotate = true;
+            viewer.controls.enableZoom = false;
+            viewer.animation = new skinview3d.WalkingAnimation();
+            viewer.animation.speed = 0.55;
+            const resizeViewer = () => {
+                const compact = window.matchMedia("(max-width: 760px)").matches;
+                viewer.setSize(compact ? 105 : 162, compact ? 145 : 220);
+            };
+            resizeViewer();
+            window.addEventListener("resize", resizeViewer);
+            viewer.loadSkin(officialSkin).catch(() => {
+                canvas.style.display = "none";
+                document.getElementById("skin-fallback").style.display = "grid";
+            });
+        } else {
+            canvas.style.display = "none";
+            document.getElementById("skin-fallback").style.display = "grid";
+        }
+    </script>
+</body>
 </html>
