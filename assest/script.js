@@ -5,17 +5,28 @@ const departmentDescriptions = {
     "宣传部": "负责组织公告、文化记录与对外沟通，确保发布内容准确、尊重且经授权。"
 };
 
-document.querySelectorAll(".department-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-        document.querySelectorAll(".department-tab").forEach((item) => item.setAttribute("aria-selected", "false"));
-        tab.setAttribute("aria-selected", "true");
-        const detail = document.getElementById("department-detail");
-        detail.classList.remove("department-change");
-        detail.textContent = departmentDescriptions[tab.dataset.department];
-        void detail.offsetWidth;
-        detail.classList.add("department-change");
+function initDepartmentTabs() {
+    const tabs = document.querySelectorAll(".department-tab");
+    const detail = document.getElementById("department-detail");
+    if (!tabs.length || !detail) return;
+
+    tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            tabs.forEach((item) => item.setAttribute("aria-selected", "false"));
+            tab.setAttribute("aria-selected", "true");
+            detail.classList.remove("department-change");
+            detail.textContent = departmentDescriptions[tab.dataset.department] || detail.textContent;
+            void detail.offsetWidth;
+            detail.classList.add("department-change");
+        });
     });
-});
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDepartmentTabs, { once: true });
+} else {
+    initDepartmentTabs();
+}
 
 const toast = document.getElementById("toast");
 let toastTimer;
